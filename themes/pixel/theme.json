@@ -1,0 +1,21 @@
+{
+  "id": "pixel",
+  "name": "Pixel",
+  "version": "1.0.0",
+  "author": "Tohu team",
+  "description": "Voxel floating-island citadel and moonlit castle theme with stepped pixel gauges and bars.",
+  "preview": "preview.svg",
+  "css": "theme.css",
+  "background": {
+    "light": "assets/bg-light.svg",
+    "dark": "assets/bg-dark.svg"
+  },
+  "hasWallpaper": true,
+  "files": [
+    "theme.json",
+    "theme.css",
+    "preview.svg",
+    "assets/bg-light.svg",
+    "assets/bg-dark.svg"
+  ]
+}

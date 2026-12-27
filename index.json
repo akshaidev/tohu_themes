@@ -8,6 +8,14 @@
       "author": "Tohu Team",
       "description": "Soft botanical palette with light and dark layered SVG wallpapers.",
       "preview": "preview.svg"
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel",
+      "version": "1.0.0",
+      "author": "Tohu team",
+      "description": "Voxel floating-island citadel and moonlit castle theme with stepped pixel gauges and bars.",
+      "preview": "preview.svg"
     }
   ]
 }
