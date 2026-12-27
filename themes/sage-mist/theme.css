@@ -1,0 +1,662 @@
+/* ============================================================================
+   Tohu Custom Theme: Sage Mist
+   Soft botanical palette with light (Garden) and dark (Abyss) layered SVG
+   wallpapers. Covers universal tokens plus unmapped screen tokens, text
+   fields, assignments, overlays, and Code Playground overrides so no default
+   navy or icy-blue colors leak through.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Universal Tokens: Light (Garden)
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] {
+  color-scheme: light;
+
+  --bg: #eef3ef;
+  --bg-elevated: #f8fbf8;
+  --bg-subtle: #dfe8e0;
+  --bg-active-pill: rgba(34, 84, 61, 0.12);
+  --bg-hover: rgba(34, 84, 61, 0.08);
+
+  --ink: #16241d;
+  --ink-secondary: #3c5448;
+  --ink-tertiary: #526a5d;
+  --ink-inverse: #f4faf5;
+
+  --accent: #22664a;
+  --accent-soft: rgba(34, 102, 74, 0.13);
+  --accent-line: rgba(34, 102, 74, 0.36);
+  --warm-glint: #689f78;
+
+  --cta-bg: linear-gradient(155deg, #2b7a58 0%, #1d573e 100%);
+  --cta-ink: #f4faf5;
+  --cta-shadow:
+    0 12px 26px -12px rgba(29, 87, 62, 0.42),
+    inset 0 1px 0 rgba(214, 240, 224, 0.28);
+  --cta-sheen: rgba(232, 248, 238, 0.28);
+  --rail-gradient: linear-gradient(90deg, #22664a 0%, #689f78 100%);
+  --rail-danger: linear-gradient(90deg, #9e3939 0%, #c46262 100%);
+
+  --danger: #9e3939;
+  --danger-soft: rgba(158, 57, 57, 0.11);
+  --success: #1f6f54;
+  --success-soft: rgba(31, 111, 84, 0.12);
+
+  --hairline: rgba(22, 36, 29, 0.12);
+  --hairline-strong: rgba(22, 36, 29, 0.24);
+
+  --surface-glass: rgba(248, 251, 248, 0.86);
+  --surface-input: rgba(229, 237, 231, 0.84);
+  --surface-scrim: rgba(238, 243, 239, 0.9);
+  --spot-a: rgba(104, 159, 120, 0.18);
+  --spot-b: rgba(34, 102, 74, 0.1);
+  --rim-a: rgba(34, 102, 74, 0.32);
+  --rim-b: rgba(104, 159, 120, 0.24);
+  --top-specular: rgba(255, 255, 255, 0.86);
+  --card-shadow:
+    0 20px 44px -26px rgba(22, 36, 29, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Universal Tokens: Dark (Abyss)
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] {
+  color-scheme: dark;
+
+  --bg: #0c1612;
+  --bg-elevated: #13211b;
+  --bg-subtle: #1a2d25;
+  --bg-active-pill: rgba(126, 214, 174, 0.14);
+  --bg-hover: rgba(126, 214, 174, 0.09);
+
+  --ink: #e8f5ee;
+  --ink-secondary: #a4c3b3;
+  --ink-tertiary: #769686;
+  --ink-inverse: #0c1612;
+
+  --accent: #7ed6ae;
+  --accent-soft: rgba(126, 214, 174, 0.15);
+  --accent-line: rgba(126, 214, 174, 0.38);
+  --warm-glint: #a9e5c6;
+
+  --cta-bg: linear-gradient(155deg, #7ed6ae 0%, #56b58b 100%);
+  --cta-ink: #0b1611;
+  --cta-shadow:
+    0 12px 28px -12px rgba(126, 214, 174, 0.28),
+    inset 0 1px 0 rgba(232, 245, 238, 0.52);
+  --cta-sheen: rgba(232, 245, 238, 0.38);
+  --rail-gradient: linear-gradient(90deg, #56b58b 0%, #a9e5c6 100%);
+  --rail-danger: linear-gradient(90deg, #d06f6f 0%, #f29494 100%);
+
+  --danger: #f29494;
+  --danger-soft: rgba(242, 148, 148, 0.14);
+  --success: #7ed6ae;
+  --success-soft: rgba(126, 214, 174, 0.14);
+
+  --hairline: rgba(232, 245, 238, 0.12);
+  --hairline-strong: rgba(232, 245, 238, 0.22);
+
+  --surface-glass: rgba(19, 33, 27, 0.84);
+  --surface-input: rgba(14, 24, 20, 0.86);
+  --surface-scrim: rgba(12, 22, 18, 0.92);
+  --spot-a: rgba(126, 214, 174, 0.14);
+  --spot-b: rgba(86, 181, 139, 0.08);
+  --rim-a: rgba(126, 214, 174, 0.32);
+  --rim-b: rgba(169, 229, 198, 0.2);
+  --top-specular: rgba(232, 245, 238, 0.12);
+  --card-shadow:
+    0 24px 52px -26px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(232, 245, 238, 0.07);
+}
+
+/* ----------------------------------------------------------------------------
+   3. Academics: Odometer, Combine Button & Modal
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] .academics-odometer {
+  --odo-start: #22664a;
+  --odo-mid: #438562;
+  --odo-end: #689f78;
+  --odo-track: rgba(34, 102, 74, 0.14);
+  --odo-tick: rgba(34, 102, 74, 0.34);
+  --odo-knob-stroke: #22664a;
+  --odo-surface: rgba(248, 251, 248, 0.86);
+  --odo-border: rgba(22, 36, 29, 0.16);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .academics-odometer {
+  --odo-start: #56b58b;
+  --odo-mid: #7ed6ae;
+  --odo-end: #a9e5c6;
+  --odo-track: var(--bg-subtle);
+  --odo-tick: var(--hairline-strong);
+  --odo-knob-stroke: #7ed6ae;
+  --odo-surface: rgba(19, 33, 27, 0.84);
+  --odo-border: var(--hairline);
+}
+
+html[data-custom-theme='sage-mist'] .academics-combine-btn {
+  --cb-bg: rgba(248, 251, 248, 0.82);
+  --cb-border: var(--hairline-strong);
+  --cb-hover-bg: var(--accent-soft);
+  --cb-hover-border: var(--accent-line);
+  --cb-ink: var(--accent);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .academics-combine-btn {
+  --cb-bg: rgba(19, 33, 27, 0.82);
+  --cb-border: var(--hairline-strong);
+  --cb-hover-bg: var(--accent-soft);
+  --cb-hover-border: var(--accent-line);
+  --cb-ink: var(--accent);
+}
+
+html[data-custom-theme='sage-mist'] .academics-combined-dot {
+  background: linear-gradient(135deg, #22664a, #689f78);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .academics-combined-dot {
+  background: linear-gradient(135deg, #56b58b, #a9e5c6);
+  box-shadow: 0 0 8px rgba(126, 214, 174, 0.35);
+}
+
+html[data-custom-theme='sage-mist'] .combine-backdrop {
+  --cm-scrim: rgba(22, 36, 29, 0.28);
+  --cm-focus-ring: rgba(34, 102, 74, 0.24);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .combine-backdrop {
+  --cm-scrim: rgba(6, 12, 10, 0.68);
+  --cm-focus-ring: rgba(126, 214, 174, 0.24);
+}
+
+/* ----------------------------------------------------------------------------
+   4. Assignments Page & Home Elements
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] .assign-group {
+  background: rgba(248, 251, 248, 0.86);
+  border-color: var(--hairline);
+  box-shadow:
+    0 14px 34px -26px rgba(22, 36, 29, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .assign-group {
+  background: rgba(19, 33, 27, 0.84);
+  border-color: var(--hairline);
+  box-shadow:
+    0 18px 40px -26px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(232, 245, 238, 0.07);
+}
+
+html[data-custom-theme='sage-mist'] .assign-q-status.is-solved {
+  background-color: var(--success-soft);
+  color: var(--success);
+}
+
+html[data-custom-theme='sage-mist'] .assign-q-diff.is-easy {
+  background-color: var(--success-soft);
+  color: var(--success);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .assign-q-status.is-solved,
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .assign-q-diff.is-easy {
+  background-color: rgba(126, 214, 174, 0.16);
+  color: #7ed6ae;
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .home-error-retry {
+  background-color: rgba(19, 33, 27, 0.72);
+  border-color: rgba(242, 148, 148, 0.36);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .home-error-retry:hover {
+  background-color: rgba(242, 148, 148, 0.16);
+  border-color: rgba(242, 148, 148, 0.54);
+}
+
+html[data-custom-theme='sage-mist'] .lecture-scrub-fill {
+  background: linear-gradient(90deg, #22664a 0%, #689f78 100%);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .lecture-scrub-fill {
+  background: linear-gradient(90deg, #56b58b 0%, #a9e5c6 100%);
+}
+
+html[data-custom-theme='sage-mist'] .lecture-theater-backdrop {
+  background: rgba(238, 243, 239, 0.62);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .lecture-theater-backdrop {
+  background: rgba(6, 12, 10, 0.78);
+}
+
+/* ----------------------------------------------------------------------------
+   5. Campus, Calendar & Leaderboard
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] .lb-month-select {
+  border-color: var(--hairline-strong);
+  background: rgba(248, 251, 248, 0.88);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-custom-theme='sage-mist'] .lb-month-select:hover {
+  border-color: var(--accent-line);
+  background: #f8fbf8;
+}
+
+html[data-custom-theme='sage-mist'] .lb-month-select:focus-visible {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .lb-month-select {
+  border-color: var(--hairline-strong);
+  background: rgba(19, 33, 27, 0.84);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(232, 245, 238, 0.08);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .lb-month-select:hover {
+  border-color: var(--accent-line);
+  background: rgba(26, 45, 37, 0.92);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .lb-month-select:focus-visible {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .cal-page-header {
+  background-image: linear-gradient(
+    90deg,
+    rgba(126, 214, 174, 0.34),
+    var(--hairline-strong) 45%,
+    transparent 100%
+  );
+}
+
+/* ----------------------------------------------------------------------------
+   6. Text Fields, Selects, Textareas & Focus States
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] .detail-search-input,
+html[data-custom-theme='sage-mist'] .combine-input,
+html[data-custom-theme='sage-mist'] .admin-prompt-input,
+html[data-custom-theme='sage-mist'] .portal-theme-select,
+html[data-custom-theme='sage-mist'] .predict-mapping-select,
+html[data-custom-theme='sage-mist'] .qz-text-input,
+html[data-custom-theme='sage-mist'] .qz-blank-input,
+html[data-custom-theme='sage-mist'] .qz-match-select,
+html[data-custom-theme='sage-mist'] .sr-input,
+html[data-custom-theme='sage-mist'] .sr-select,
+html[data-custom-theme='sage-mist'] .sr-textarea {
+  background-color: var(--surface-input);
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+html[data-custom-theme='sage-mist'] .detail-search-input::placeholder,
+html[data-custom-theme='sage-mist'] .combine-input::placeholder,
+html[data-custom-theme='sage-mist'] .admin-prompt-input::placeholder,
+html[data-custom-theme='sage-mist'] .qz-text-input::placeholder,
+html[data-custom-theme='sage-mist'] .qz-blank-input::placeholder,
+html[data-custom-theme='sage-mist'] .sr-input::placeholder,
+html[data-custom-theme='sage-mist'] .sr-textarea::placeholder {
+  color: var(--ink-tertiary);
+}
+
+html[data-custom-theme='sage-mist'] .text-input:focus,
+html[data-custom-theme='sage-mist'] .combine-input:focus,
+html[data-custom-theme='sage-mist'] .detail-search-input:focus,
+html[data-custom-theme='sage-mist'] .admin-prompt-input:focus,
+html[data-custom-theme='sage-mist'] .predict-mapping-select:focus-visible,
+html[data-custom-theme='sage-mist'] .qz-text-input:focus,
+html[data-custom-theme='sage-mist'] .qz-blank-input:focus,
+html[data-custom-theme='sage-mist'] .qz-match-select:focus,
+html[data-custom-theme='sage-mist'] .sr-input:focus,
+html[data-custom-theme='sage-mist'] .sr-select:focus,
+html[data-custom-theme='sage-mist'] .sr-textarea:focus,
+html[data-custom-theme='sage-mist'] .cp-textarea:focus,
+html[data-custom-theme='sage-mist'] .cp-lang-select:focus-visible {
+  background-color: var(--bg-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .text-input:focus,
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .combine-input:focus {
+  background-color: rgba(19, 33, 27, 0.94);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(126, 214, 174, 0.22);
+}
+
+html[data-custom-theme='sage-mist'] select option {
+  background-color: #f8fbf8;
+  color: #16241d;
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] select option {
+  background-color: #13211b;
+  color: #e8f5ee;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Login Screen, OTP Tumbler & TohuPassCard
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] .app-root:has(.login-shell) .window-brand {
+  color: var(--ink);
+}
+
+html[data-custom-theme='sage-mist'] .app-root:has(.login-shell) .window-brand svg circle {
+  fill: var(--accent);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .app-root:has(.login-shell) .window-brand {
+  color: var(--ink);
+  text-shadow: 0 2px 20px rgba(126, 214, 174, 0.2);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .app-root:has(.login-shell) .window-brand svg circle {
+  fill: #7ed6ae;
+}
+
+html[data-custom-theme='sage-mist'] .login-shell {
+  --login-pass-bg: linear-gradient(
+    148deg,
+    rgba(248, 251, 248, 0.92) 0%,
+    rgba(232, 240, 234, 0.88) 100%
+  );
+  --login-pass-back-bg: linear-gradient(
+    155deg,
+    rgba(238, 243, 239, 0.95) 0%,
+    rgba(223, 232, 224, 0.95) 100%
+  );
+  --login-pass-shadow:
+    0 28px 64px -24px rgba(22, 36, 29, 0.22),
+    -8px -6px 32px -24px rgba(34, 102, 74, 0.16);
+  --login-pass-foil: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(34, 102, 74, 0.12) 44%,
+    rgba(255, 255, 255, 0.34) 52%,
+    rgba(104, 159, 120, 0.14) 64%,
+    transparent 84%
+  );
+  --login-star-stroke: var(--ink);
+  --login-star-core: var(--accent);
+  --login-star-core-alt: var(--warm-glint);
+  --login-focus-ring: rgba(34, 102, 74, 0.22);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .login-shell {
+  --login-pass-bg: linear-gradient(
+    148deg,
+    rgba(24, 42, 34, 0.86) 0%,
+    rgba(19, 33, 27, 0.84) 58%,
+    rgba(14, 25, 20, 0.88) 100%
+  );
+  --login-pass-back-bg: linear-gradient(
+    155deg,
+    rgba(19, 33, 27, 0.95) 0%,
+    rgba(12, 22, 18, 0.96) 100%
+  );
+  --login-pass-shadow:
+    0 30px 68px -24px rgba(0, 0, 0, 0.72),
+    -10px -8px 40px -28px rgba(126, 214, 174, 0.22),
+    12px 12px 40px -28px rgba(169, 229, 198, 0.14);
+  --login-pass-foil: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(126, 214, 174, 0.16) 44%,
+    rgba(232, 245, 238, 0.16) 52%,
+    rgba(169, 229, 198, 0.1) 64%,
+    transparent 84%
+  );
+  --login-primary-soft-b: rgba(169, 229, 198, 0.1);
+  --login-star-stroke: var(--ink);
+  --login-star-core: #7ed6ae;
+  --login-star-core-alt: #a9e5c6;
+  --login-focus-ring: rgba(126, 214, 174, 0.24);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .pass-glare {
+  background: radial-gradient(
+    260px circle at var(--px, 50%) var(--py, 30%),
+    rgba(126, 214, 174, 0.15),
+    rgba(169, 229, 198, 0.06) 42%,
+    transparent 68%
+  );
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .pass-mode-chip {
+  color: #7ed6ae;
+  background: rgba(126, 214, 174, 0.12);
+  border-color: rgba(126, 214, 174, 0.3);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .pass-mode-chip[data-mode='email'] {
+  color: #a9e5c6;
+  background: rgba(169, 229, 198, 0.1);
+  border-color: rgba(169, 229, 198, 0.26);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .pass-pip[data-filled='true'][data-tone='mid'] {
+  background: #a9e5c6;
+  box-shadow: 0 0 9px rgba(126, 214, 174, 0.56);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .pass-pip[data-filled='true'][data-tone='alt'] {
+  background: #56b58b;
+  box-shadow: 0 0 9px rgba(86, 181, 139, 0.5);
+}
+
+html[data-custom-theme='sage-mist'] .pass-magstripe {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 102, 74, 0.24) 0%,
+    rgba(22, 36, 29, 0.12) 48%,
+    rgba(104, 159, 120, 0.28) 100%
+  );
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .pass-magstripe {
+  background: linear-gradient(
+    90deg,
+    rgba(126, 214, 174, 0.22) 0%,
+    rgba(12, 22, 18, 0.9) 44%,
+    rgba(169, 229, 198, 0.2) 78%,
+    rgba(86, 181, 139, 0.18) 100%
+  );
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .strength-pip[data-on='true'][data-tier='high'] {
+  background: linear-gradient(90deg, #56b58b, #a9e5c6);
+  box-shadow: 0 0 8px rgba(126, 214, 174, 0.36);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .otp-slot[data-filled='true'] {
+  background: linear-gradient(
+    160deg,
+    rgba(126, 214, 174, 0.13) 0%,
+    rgba(19, 33, 27, 0.92) 60%,
+    rgba(169, 229, 198, 0.08) 100%
+  );
+  border-color: rgba(126, 214, 174, 0.48);
+  box-shadow: 0 0 18px -8px rgba(126, 214, 174, 0.34);
+}
+
+/* ----------------------------------------------------------------------------
+   8. Overlays, Omen, Support & Requests, Quiz, Assignments & Code Playground
+   ---------------------------------------------------------------------------- */
+html[data-custom-theme='sage-mist'] .omen-shell {
+  --om-need-start: #9e3939;
+  --om-need-end: #c46262;
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .omen-shell {
+  --om-need-start: #d06f6f;
+  --om-need-end: #f29494;
+}
+
+html[data-custom-theme='sage-mist'] .sr-root,
+html[data-custom-theme='sage-mist'] .sr-overlay,
+html[data-custom-theme='sage-mist'] .aq-overlay,
+html[data-custom-theme='sage-mist'] .qz-overlay {
+  --pr-scrim: var(--surface-scrim);
+  --pr-topbar-bg: var(--surface-glass);
+  --pr-surface: var(--surface-glass);
+  --pr-surface-solid: var(--bg-elevated);
+  --pr-surface-input: var(--surface-input);
+  --pr-surface-subtle: var(--bg-subtle);
+  --pr-ink: var(--ink);
+  --pr-ink-secondary: var(--ink-secondary);
+  --pr-ink-tertiary: var(--ink-tertiary);
+  --pr-accent: var(--accent);
+  --pr-accent-soft: var(--accent-soft);
+  --pr-accent-line: var(--accent-line);
+  --pr-border: var(--hairline);
+  --pr-border-strong: var(--hairline-strong);
+  --pr-focus-ring: var(--accent-soft);
+  --pr-cta-bg: var(--cta-bg);
+  --pr-cta-ink: var(--cta-ink);
+  --pr-cta-shadow: var(--cta-shadow);
+  --pr-rail-merit: var(--rail-gradient);
+  --pr-rail-need: var(--rail-danger);
+  --pr-attend-ink: var(--success);
+  --pr-attend-bg: var(--success-soft);
+  --pr-attend-border: color-mix(in srgb, var(--success) 32%, transparent);
+  --pr-attend-solid-bg: var(--success);
+  --pr-attend-solid-ink: var(--ink-inverse);
+  --pr-attend-solid-border: transparent;
+  --pr-skip-ink: var(--danger);
+  --pr-skip-bg: var(--danger-soft);
+  --pr-skip-border: color-mix(in srgb, var(--danger) 32%, transparent);
+  --pr-skip-solid-bg: var(--danger);
+  --pr-skip-solid-ink: var(--ink-inverse);
+  --pr-skip-solid-border: transparent;
+}
+
+/* Code Playground IDE overrides its own [data-ide-theme] tokens */
+html[data-custom-theme='sage-mist'] .cp-overlay[data-ide-theme='dawn'] {
+  --pr-scrim:
+    radial-gradient(ellipse 72% 58% at 14% 12%, rgba(214, 240, 224, 0.72), transparent 68%),
+    radial-gradient(ellipse 68% 58% at 88% 86%, rgba(104, 159, 120, 0.2), transparent 68%),
+    rgba(238, 243, 239, 0.95);
+  --pr-topbar-bg: rgba(248, 251, 248, 0.92);
+  --pr-surface: rgba(248, 251, 248, 0.94);
+  --pr-surface-solid: #f8fbf8;
+  --pr-surface-input: rgba(229, 237, 231, 0.88);
+  --pr-surface-subtle: rgba(223, 232, 224, 0.72);
+  --pr-ink: #16241d;
+  --pr-ink-secondary: #3c5448;
+  --pr-ink-tertiary: #526a5d;
+  --pr-accent: #22664a;
+  --pr-accent-soft: rgba(34, 102, 74, 0.13);
+  --pr-accent-line: rgba(34, 102, 74, 0.36);
+  --pr-border: rgba(22, 36, 29, 0.12);
+  --pr-border-strong: rgba(22, 36, 29, 0.24);
+  --pr-top-specular: rgba(255, 255, 255, 0.88);
+  --pr-focus-ring: rgba(34, 102, 74, 0.24);
+  --pr-cta-bg: linear-gradient(155deg, #2b7a58 0%, #1d573e 100%);
+  --pr-cta-ink: #f4faf5;
+  --pr-cta-shadow:
+    0 12px 26px -12px rgba(29, 87, 62, 0.42),
+    inset 0 1px 0 rgba(214, 240, 224, 0.28);
+  --pr-attend-ink: #1f6f54;
+  --pr-attend-bg: rgba(31, 111, 84, 0.12);
+  --pr-attend-border: rgba(31, 111, 84, 0.3);
+  --pr-skip-ink: #9e3939;
+  --pr-skip-bg: rgba(158, 57, 57, 0.11);
+  --pr-skip-border: rgba(158, 57, 57, 0.28);
+  --pr-card-shadow:
+    0 22px 48px -28px rgba(22, 36, 29, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+html[data-custom-theme='sage-mist'] .cp-overlay[data-ide-theme='moonlit'] {
+  --pr-scrim:
+    radial-gradient(ellipse 68% 58% at 74% 12%, rgba(126, 214, 174, 0.1), transparent 66%),
+    radial-gradient(ellipse 56% 52% at 22% 86%, rgba(26, 45, 37, 0.7), transparent 68%),
+    rgba(12, 22, 18, 0.95);
+  --pr-topbar-bg: rgba(19, 33, 27, 0.92);
+  --pr-surface: rgba(19, 33, 27, 0.92);
+  --pr-surface-solid: #13211b;
+  --pr-surface-input: rgba(14, 24, 20, 0.88);
+  --pr-surface-subtle: rgba(26, 45, 37, 0.82);
+  --pr-ink: #e8f5ee;
+  --pr-ink-secondary: #a4c3b3;
+  --pr-ink-tertiary: #769686;
+  --pr-accent: #7ed6ae;
+  --pr-accent-soft: rgba(126, 214, 174, 0.15);
+  --pr-accent-line: rgba(126, 214, 174, 0.38);
+  --pr-border: rgba(232, 245, 238, 0.12);
+  --pr-border-strong: rgba(232, 245, 238, 0.22);
+  --pr-top-specular: rgba(232, 245, 238, 0.12);
+  --pr-focus-ring: rgba(126, 214, 174, 0.24);
+  --pr-cta-bg: linear-gradient(155deg, #7ed6ae 0%, #56b58b 100%);
+  --pr-cta-ink: #0b1611;
+  --pr-cta-shadow:
+    0 12px 28px -12px rgba(126, 214, 174, 0.28),
+    inset 0 1px 0 rgba(232, 245, 238, 0.52);
+  --pr-attend-ink: #7ed6ae;
+  --pr-attend-bg: rgba(126, 214, 174, 0.14);
+  --pr-attend-border: rgba(126, 214, 174, 0.32);
+  --pr-skip-ink: #f29494;
+  --pr-skip-bg: rgba(242, 148, 148, 0.14);
+  --pr-skip-border: rgba(242, 148, 148, 0.32);
+  --pr-card-shadow:
+    0 26px 56px -28px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(232, 245, 238, 0.08);
+}
+
+/* Modal backdrops */
+html[data-custom-theme='sage-mist'] .predict-modal-backdrop,
+html[data-custom-theme='sage-mist'] .qz-modal-backdrop,
+html[data-custom-theme='sage-mist'] .admin-prompt-backdrop,
+html[data-custom-theme='sage-mist'] .themes-gallery-backdrop {
+  background: rgba(22, 36, 29, 0.36);
+}
+
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .predict-modal-backdrop,
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .qz-modal-backdrop,
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .admin-prompt-backdrop,
+html[data-custom-theme='sage-mist'][data-theme='moonlit'] .themes-gallery-backdrop {
+  background: rgba(6, 12, 10, 0.66);
+}
+
+/* World transition veils */
+html[data-custom-theme='sage-mist'] .world-transition--garden .world-transition__veil {
+  background: radial-gradient(
+    circle at var(--origin-x, 50%) var(--origin-y, 50%),
+    #f8fbf8 0%,
+    #eef3ef 42%,
+    #dce8e0 76%,
+    #cde0d4 100%
+  );
+}
+
+html[data-custom-theme='sage-mist'] .world-transition--garden .world-transition__emblem,
+html[data-custom-theme='sage-mist'] .world-transition--garden .world-transition__caption {
+  color: #22664a;
+}
+
+html[data-custom-theme='sage-mist'] .world-transition--midnight .world-transition__veil {
+  background: radial-gradient(
+    circle at var(--origin-x, 50%) var(--origin-y, 50%),
+    #1e382d 0%,
+    #13211b 42%,
+    #0e1814 76%,
+    #0c1612 100%
+  );
+}
+
+html[data-custom-theme='sage-mist'] .world-transition--midnight .world-transition__emblem {
+  color: #e8f5ee;
+}
+
+html[data-custom-theme='sage-mist'] .world-transition--midnight .world-transition__caption {
+  color: #7ed6ae;
+}

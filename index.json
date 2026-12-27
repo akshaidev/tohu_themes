@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "sage-mist",
+      "name": "Sage Mist",
+      "version": "1.0.2",
+      "author": "Tohu Team",
+      "description": "Soft botanical palette with light and dark layered SVG wallpapers.",
+      "preview": "preview.svg"
+    }
+  ]
+}
